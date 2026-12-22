@@ -1,3 +1,4 @@
+
 # Swiggy FlexiMess
 
 > **Stop paying twice for dinner.**  
@@ -61,6 +62,24 @@ Most campus food-tech pitches default to *NFC pay-per-meal*. FlexiMess intention
 ### A. 4-Stakeholder Value Flywheel
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#fff4e8",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#FC8019",
+    "lineColor": "#FC8019",
+    "secondaryColor": "#f4f5f7",
+    "tertiaryColor": "#ffffff",
+    "fontFamily": "Inter, Arial, sans-serif"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "htmlLabels": true
+  }
+}}%%
+
 flowchart LR
     S["Student (Hostel)"] -- "1. Opts out by 4 PM" --> SW["Swiggy FlexiMess"]
     SW -- "2. Live Headcount (-Waste)" --> M["Mess Caterer"]
@@ -68,11 +87,44 @@ flowchart LR
     SW -- "4. Rs 40 FlexiCredit (Co-Funded)" --> S
     S -- "5. Batched Order / Dineout" --> SW
     SW -- "6. Dish Insights + ESG Metrics" --> C["College Admin"]
+
+    style S fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style SW fill:#FC8019,stroke:#e66b0a,color:#ffffff,stroke-width:2px
+    style M fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style C fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+
+    linkStyle default stroke:#FC8019,stroke-width:2px,color:#202124
 ```
 
 ### B. Daily Dinner Lifecycle (Timeline)
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#fff4e8",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#FC8019",
+    "lineColor": "#FC8019",
+    "actorBkg": "#fff4e8",
+    "actorBorder": "#FC8019",
+    "actorTextColor": "#202124",
+    "actorLineColor": "#FC8019",
+    "signalColor": "#FC8019",
+    "signalTextColor": "#202124",
+    "labelBoxBkgColor": "#fff4e8",
+    "labelBoxBorderColor": "#FC8019",
+    "labelTextColor": "#202124",
+    "noteBkgColor": "#fff4e8",
+    "noteBorderColor": "#FC8019",
+    "noteTextColor": "#202124",
+    "activationBkgColor": "#ffe0c2",
+    "activationBorderColor": "#FC8019",
+    "fontFamily": "Inter, Arial, sans-serif"
+  }
+}}%%
+
 sequenceDiagram
     participant Student as Student App
     participant Engine as FlexiMess Core
@@ -102,6 +154,24 @@ This repository implements a **client-side, single-page, 3-role synced prototype
 ### A. Prototype Data & Reactive Render Flow
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#fff4e8",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#FC8019",
+    "lineColor": "#FC8019",
+    "secondaryColor": "#f4f5f7",
+    "tertiaryColor": "#ffffff",
+    "fontFamily": "Inter, Arial, sans-serif"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "htmlLabels": true
+  }
+}}%%
+
 flowchart TD
     ST["Shared Reactive State (app.js)"]
     ACT["User Actions: Skip Dinner / Undo / Guard Scan / Group Order / Campus Slider"]
@@ -115,6 +185,18 @@ flowchart TD
     R1 --> QR["Dynamic 15s SVG QR Pass"]
     R2 --> HC["Headcount Split Donut + Fraud Log"]
     R3 --> DS["Dish Skip Heatmap + Scale Simulator"]
+
+    style ST fill:#FC8019,stroke:#e66b0a,color:#ffffff,stroke-width:3px
+    style ACT fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style R1 fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style R2 fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style R3 fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style CH fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+    style QR fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+    style HC fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+    style DS fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+
+    linkStyle default stroke:#FC8019,stroke-width:2px,color:#202124
 ```
 
 ### B. Core Modules in `app.js`
@@ -134,6 +216,18 @@ flowchart TD
 ### C. State Transitions (Dinner Meal Status)
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#fff4e8",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#FC8019",
+    "lineColor": "#FC8019",
+    "fontFamily": "Inter, Arial, sans-serif"
+  }
+}}%%
+
 stateDiagram-v2
     [*] --> Active
     Active --> Skipped: Tap "Skip Dinner" before 4 PM cutoff
@@ -143,6 +237,18 @@ stateDiagram-v2
     Skipped --> Redeemed: Credit applied to Order / Group / Dineout
     Eaten --> [*]
     Redeemed --> [*]
+
+    classDef activeState fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    classDef skippedState fill:#ffe0e0,stroke:#dc2626,color:#202124,stroke-width:2px
+    classDef eatenState fill:#dcfce7,stroke:#16a34a,color:#202124,stroke-width:2px
+    classDef blockedState fill:#fee2e2,stroke:#dc2626,color:#202124,stroke-width:2px
+    classDef redeemedState fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+
+    class Active activeState
+    class Skipped skippedState
+    class Eaten eatenState
+    class Blocked blockedState
+    class Redeemed redeemedState
 ```
 
 ---
@@ -265,6 +371,24 @@ No `npm install`, bundler, or server is required.
 In production, the in-memory `state` object maps cleanly onto Swiggy's existing platform services:
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#fff4e8",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#FC8019",
+    "lineColor": "#FC8019",
+    "secondaryColor": "#f4f5f7",
+    "tertiaryColor": "#ffffff",
+    "fontFamily": "Inter, Arial, sans-serif"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "htmlLabels": true
+  }
+}}%%
+
 flowchart LR
     APP["Swiggy Student App (Student Rewards)"] --> GW["API Gateway"]
     STAFF["Mess Staff PWA (Offline TOTP Cache)"] --> GW
@@ -274,6 +398,18 @@ flowchart LR
     MQ --> DISPATCH["Swiggy Batch Dispatch (8 PM Hostel Routing)"]
     MQ --> ANALYTICS["Mess Admin Analytics (Dish Skip Heatmap)"]
     FX --> PROMO["Swiggy Credits / Dineout Engine"]
+
+    style APP fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style STAFF fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style GW fill:#FC8019,stroke:#e66b0a,color:#ffffff,stroke-width:2px
+    style FX fill:#FC8019,stroke:#e66b0a,color:#ffffff,stroke-width:2px
+    style DB fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+    style MQ fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+    style DISPATCH fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style ANALYTICS fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style PROMO fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+
+    linkStyle default stroke:#FC8019,stroke-width:2px,color:#202124
 ```
 
 - **Cutoff & Cap Service:** Atomic DB transactions enforcing `cutoff_time`, `monthly_skip_cap`, and `idempotency_key` per student-meal slot.
