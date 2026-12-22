@@ -1,7 +1,8 @@
+
 # Swiggy FlexiMess
 
 > **Stop paying twice for dinner.**  
-> A zero-hardware, opt-out meal flexibility layer built inside **Swiggy Student Rewards** that turns pre-declared skipped hostel mess meals into **Swiggy FlexiCredits**—cutting campus food waste while turning unprofitable flat promos into profitable, batched hostel deliveries.
+> A zero-hardware, opt-out meal flexibility layer built inside **Swiggy Student Rewards** that turns pre-declared skipped hostel mess meals into **Swiggy FlexiCredits**, cutting campus food waste while turning unprofitable flat promos into profitable, batched hostel deliveries.
 
 **Competition:** Swiggy Food for Thought 2.0 *(70% Business Case · 30% Prototype Demo)*  
 **Core Theme:** Driving Preference & Building Stickiness for India's College Students  
@@ -28,7 +29,7 @@
 | Question | Answer |
 | :--- | :--- |
 | **Who is it for?** | Residential college hostel students, private PGs, mess caterers, and Swiggy. |
-| **What problem does it solve?** | **The Double-Pay Penalty** — students pre-pay fixed mess fees yet skip meals regularly, while messes cook blindly and waste food. |
+| **What problem does it solve?** | **The Double-Pay Penalty** : students pre-pay fixed mess fees yet skip meals regularly, while messes cook blindly and waste food. |
 | **How does it work?** | Before the **4:00 PM cooking cutoff**, a student taps *Skip Dinner* in Swiggy. The mess cuts waste using the early headcount, and the student unlocks **₹40 FlexiCredit**. |
 | **Why zero hardware?** | Uses a **15-second rotating dynamic QR** in the app (offline-ready TOTP token) running on any guard smartphone or tablet. |
 | **Why does the mess say yes?** | Fixed costs stay **100% protected**, skips are capped at **6/month**, and the caterer keeps **+₹10 bonus margin** per early skip saved. |
@@ -46,13 +47,13 @@ FlexiMess is designed around real hostel mess economics rather than rigid tradit
 | **Caterer Economics** | Breaks fixed-cost & breakage revenue | **Protected** (fixed costs kept + 6 skips/mo cap) |
 | **Food Waste** | No headcount signal before cooking | **Accurate headcount 4 hrs early** |
 | **Swiggy Core Fit** | Isolated campus ERP/SaaS tool | **Direct Delivery + Group Order + Dineout engine** |
-| **Time to Pilot** | 6–18 months university IT tender | **30-day pilot** (PGs or 1 volunteer block) |
+| **Time to Pilot** | 6-18 months university IT tender | **30-day pilot** (PGs or 1 volunteer block) |
 
 ### Ecosystem Fit (Multiplies Existing Swiggy Products)
-- **Swiggy Student Rewards** — instant eligibility via existing verified College ID / `.edu` email.
-- **Swiggy Group Ordering** — 4 roommates pool `4 × ₹40 = ₹160 off` one hostel dinner cart.
-- **Swiggy Campus Streaks** — *Zero-Waste Streak* rewards campuses hitting food-saving milestones.
-- **Swiggy Dineout** — unused weekday credits can be banked into a weekend *FlexiDine Pass*.
+- **Swiggy Student Rewards** : instant eligibility via existing verified College ID / `.edu` email.
+- **Swiggy Group Ordering** : 4 roommates pool `4 × ₹40 = ₹160 off` one hostel dinner cart.
+- **Swiggy Campus Streaks** : *Zero-Waste Streak* rewards campuses hitting food-saving milestones.
+- **Swiggy Dineout** : unused weekday credits can be banked into a weekend *FlexiDine Pass*.
 
 ---
 
@@ -61,6 +62,24 @@ FlexiMess is designed around real hostel mess economics rather than rigid tradit
 ### A. 4-Stakeholder Value Flywheel
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#fff4e8",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#FC8019",
+    "lineColor": "#FC8019",
+    "secondaryColor": "#f4f5f7",
+    "tertiaryColor": "#ffffff",
+    "fontFamily": "Inter, Arial, sans-serif"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "htmlLabels": true
+  }
+}}%%
+
 flowchart LR
     S["Student (Hostel)"] -- "1. Opts out by 4 PM" --> SW["Swiggy FlexiMess"]
     SW -- "2. Live Headcount (-Waste)" --> M["Mess Caterer"]
@@ -68,11 +87,44 @@ flowchart LR
     SW -- "4. Rs 40 FlexiCredit (Co-Funded)" --> S
     S -- "5. Batched Order / Dineout" --> SW
     SW -- "6. Dish Insights + ESG Metrics" --> C["College Admin"]
+
+    style S fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style SW fill:#FC8019,stroke:#e66b0a,color:#ffffff,stroke-width:2px
+    style M fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style C fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+
+    linkStyle default stroke:#FC8019,stroke-width:2px,color:#202124
 ```
 
 ### B. Daily Dinner Lifecycle (Timeline)
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#fff4e8",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#FC8019",
+    "lineColor": "#FC8019",
+    "actorBkg": "#fff4e8",
+    "actorBorder": "#FC8019",
+    "actorTextColor": "#202124",
+    "actorLineColor": "#FC8019",
+    "signalColor": "#FC8019",
+    "signalTextColor": "#202124",
+    "labelBoxBkgColor": "#fff4e8",
+    "labelBoxBorderColor": "#FC8019",
+    "labelTextColor": "#202124",
+    "noteBkgColor": "#fff4e8",
+    "noteBorderColor": "#FC8019",
+    "noteTextColor": "#202124",
+    "activationBkgColor": "#ffe0c2",
+    "activationBorderColor": "#FC8019",
+    "fontFamily": "Inter, Arial, sans-serif"
+  }
+}}%%
+
 sequenceDiagram
     participant Student as Student App
     participant Engine as FlexiMess Core
@@ -102,6 +154,24 @@ This repository implements a **client-side, single-page, 3-role synced prototype
 ### A. Prototype Data & Reactive Render Flow
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#fff4e8",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#FC8019",
+    "lineColor": "#FC8019",
+    "secondaryColor": "#f4f5f7",
+    "tertiaryColor": "#ffffff",
+    "fontFamily": "Inter, Arial, sans-serif"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "htmlLabels": true
+  }
+}}%%
+
 flowchart TD
     ST["Shared Reactive State (app.js)"]
     ACT["User Actions: Skip Dinner / Undo / Guard Scan / Group Order / Campus Slider"]
@@ -115,6 +185,18 @@ flowchart TD
     R1 --> QR["Dynamic 15s SVG QR Pass"]
     R2 --> HC["Headcount Split Donut + Fraud Log"]
     R3 --> DS["Dish Skip Heatmap + Scale Simulator"]
+
+    style ST fill:#FC8019,stroke:#e66b0a,color:#ffffff,stroke-width:3px
+    style ACT fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style R1 fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style R2 fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style R3 fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style CH fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+    style QR fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+    style HC fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+    style DS fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+
+    linkStyle default stroke:#FC8019,stroke-width:2px,color:#202124
 ```
 
 ### B. Core Modules in `app.js`
@@ -134,6 +216,18 @@ flowchart TD
 ### C. State Transitions (Dinner Meal Status)
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#fff4e8",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#FC8019",
+    "lineColor": "#FC8019",
+    "fontFamily": "Inter, Arial, sans-serif"
+  }
+}}%%
+
 stateDiagram-v2
     [*] --> Active
     Active --> Skipped: Tap "Skip Dinner" before 4 PM cutoff
@@ -143,6 +237,18 @@ stateDiagram-v2
     Skipped --> Redeemed: Credit applied to Order / Group / Dineout
     Eaten --> [*]
     Redeemed --> [*]
+
+    classDef activeState fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    classDef skippedState fill:#ffe0e0,stroke:#dc2626,color:#202124,stroke-width:2px
+    classDef eatenState fill:#dcfce7,stroke:#16a34a,color:#202124,stroke-width:2px
+    classDef blockedState fill:#fee2e2,stroke:#dc2626,color:#202124,stroke-width:2px
+    classDef redeemedState fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+
+    class Active activeState
+    class Skipped skippedState
+    class Eaten eatenState
+    class Blocked blockedState
+    class Redeemed redeemedState
 ```
 
 ---
@@ -189,7 +295,7 @@ stateDiagram-v2
 | **Double-dipping** *(skip + still eat)* | Dynamic QR flips **RED (`SKIPPED`)** immediately; guard scanner rejects entry in `<1s`. |
 | **Screenshot sharing** | 15-second rotating token + one-scan-per-meal lock (*simulated via Rohan Verma test button*). |
 | **Poor Wi-Fi in basement mess** | Time-based offline-cached TOTP token designed for low-connectivity halls. |
-| **Credit hoarding / liability** | Single-meal skip credits expire in **48–72 hours** (or move into capped Weekend Dineout bank). |
+| **Credit hoarding / liability** | Single-meal skip credits expire in **48-72 hours** (or move into capped Weekend Dineout bank). |
 | **RBI wallet licensing** | Credits are **closed-loop non-withdrawable Swiggy promotional credits**, not cash wallets. |
 | **Hygiene / admin concerns** | Voluntary opt-in; redemption restricted to **FSSAI-verified Swiggy partners**. |
 
@@ -209,9 +315,9 @@ Open `index.html` and use the **top sticky role switcher** to walk through all 3
 ### 2. Mess Staff QR (`Zero-Hardware Verification View`)
 - **4 Live KPI Cards** + **Live Headcount Split Donut Ring** (`Eating` vs `Skipped Early` vs `Waste Saved`).
 - **3 One-Tap Scan Simulations:**
-  - *Arjun Mehta* — reflects live state from **1. Student App**.
-  - *Priya Nair* — always **ALLOW** baseline test.
-  - *Rohan Verma* — **DUPLICATE QR** screenshot-fraud rejection test.
+  - *Arjun Mehta* : reflects live state from **1. Student App**.
+  - *Priya Nair* : always **ALLOW** baseline test.
+  - *Rohan Verma* : **DUPLICATE QR** screenshot-fraud rejection test.
 - **Live Verification Log** with timestamps and status tags.
 
 ### 3. Mess Admin (`Caterer & ESG Analytics Console`)
@@ -220,8 +326,8 @@ Open `index.html` and use the **top sticky role switcher** to walk through all 3
   1. Live Headcount Split Donut *(Staff view)*
   2. ₹50 Dinner Economics Donut + Legend *(Admin view)*
   3. Promo Loss vs. FlexiMess Profit Diverging Bar Chart *(Admin view)*
-  4. Weekly Food Waste Avoided Area/Line Chart *(Admin view — `Today` updates live!)*
-  5. Live Campus Scale Monthly Value Split Bar Chart *(Admin view — tracks slider `500 → 5,000`)*
+  4. Weekly Food Waste Avoided Area/Line Chart *(Admin view : `Today` updates live!)*
+  5. Live Campus Scale Monthly Value Split Bar Chart *(Admin view : tracks slider `500 → 5,000`)*
 - **Dish-Level Skip Heatmap** (*Biryani 4% vs. Lauki Dal 34%*) with an actionable waste-cut recommendation.
 
 ---
@@ -257,14 +363,32 @@ No `npm install`, bundler, or server is required.
 ## 10. Phased Campus Rollout & Production Architecture
 
 ### 30–60–90 Day Go-To-Market
-1. **Phase 1 (Days 1–45) — Fast Wedge:** 3–5 private hostels / PGs around campus (single decision-maker, no university tender).
-2. **Phase 2 (Days 45–120) — Campus Proof:** 1 voluntary hostel block pitched jointly on **Zero Food Waste ESG** + **Swiggy Campus Catalyst**.
-3. **Phase 3 (Months 4–12) — Scale:** Top 50 residential Indian campuses backed by pilot waste, retention, and CM benchmarks.
+1. **Phase 1 (Days 1–45) : Fast Wedge:** 3–5 private hostels / PGs around campus (single decision-maker, no university tender).
+2. **Phase 2 (Days 45–120) : Campus Proof:** 1 voluntary hostel block pitched jointly on **Zero Food Waste ESG** + **Swiggy Campus Catalyst**.
+3. **Phase 3 (Months 4–12) : Scale:** Top 50 residential Indian campuses backed by pilot waste, retention, and CM benchmarks.
 
 ### Target Production Architecture *(Beyond This Prototype)*
 In production, the in-memory `state` object maps cleanly onto Swiggy's existing platform services:
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#fff4e8",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#FC8019",
+    "lineColor": "#FC8019",
+    "secondaryColor": "#f4f5f7",
+    "tertiaryColor": "#ffffff",
+    "fontFamily": "Inter, Arial, sans-serif"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "htmlLabels": true
+  }
+}}%%
+
 flowchart LR
     APP["Swiggy Student App (Student Rewards)"] --> GW["API Gateway"]
     STAFF["Mess Staff PWA (Offline TOTP Cache)"] --> GW
@@ -274,6 +398,18 @@ flowchart LR
     MQ --> DISPATCH["Swiggy Batch Dispatch (8 PM Hostel Routing)"]
     MQ --> ANALYTICS["Mess Admin Analytics (Dish Skip Heatmap)"]
     FX --> PROMO["Swiggy Credits / Dineout Engine"]
+
+    style APP fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style STAFF fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style GW fill:#FC8019,stroke:#e66b0a,color:#ffffff,stroke-width:2px
+    style FX fill:#FC8019,stroke:#e66b0a,color:#ffffff,stroke-width:2px
+    style DB fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+    style MQ fill:#f4f5f7,stroke:#FC8019,color:#202124,stroke-width:2px
+    style DISPATCH fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style ANALYTICS fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+    style PROMO fill:#fff4e8,stroke:#FC8019,color:#202124,stroke-width:2px
+
+    linkStyle default stroke:#FC8019,stroke-width:2px,color:#202124
 ```
 
 - **Cutoff & Cap Service:** Atomic DB transactions enforcing `cutoff_time`, `monthly_skip_cap`, and `idempotency_key` per student-meal slot.
