@@ -348,7 +348,9 @@ button {
 
 /* ---------- Hero Mess Dinner Card ---------- */
 .hero-card {
-  background: linear-gradient(155deg, #23262f 0%, #171920 100%);
+  background:
+    linear-gradient(155deg, rgba(25, 28, 36, 0.88) 0%, rgba(16, 18, 24, 0.94) 100%),
+    url("https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=900") center / cover no-repeat;
   color: #fff;
   border-radius: 18px;
   padding: 15px;
@@ -369,7 +371,9 @@ button {
 }
 
 .hero-card.skipped {
-  background: linear-gradient(155deg, #0d5c40 0%, #093d2b 100%);
+  background:
+    linear-gradient(155deg, rgba(13, 92, 64, 0.88) 0%, rgba(9, 61, 43, 0.94) 100%),
+    url("https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=900") center / cover no-repeat;
 }
 
 .hero-card.skipped::after {
@@ -902,13 +906,37 @@ button {
   background: var(--surface);
   border: 1.5px solid var(--line);
   border-radius: 13px;
-  padding: 10px 11px;
+  padding: 9px 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   cursor: pointer;
   transition: all 0.15s ease;
+}
+
+.combo-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.combo-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 11px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #ffe8d6, #ffd6b5);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.combo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .combo-item.selected {
@@ -918,14 +946,16 @@ button {
 
 .combo-item strong {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink);
+  line-height: 1.25;
 }
 
 .combo-item small {
   display: block;
-  font-size: 10px;
+  font-size: 9.8px;
   color: var(--muted);
+  margin-top: 2px;
 }
 
 .combo-price {
@@ -997,9 +1027,88 @@ button {
 
 /* ---------- Dineout & History ---------- */
 .dineout-card {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, #2d1b69, #4a238a);
   color: #fff;
   border: none;
+  padding: 15px;
+}
+
+.dineout-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(145deg, rgba(45, 27, 105, 0.78) 0%, rgba(74, 35, 138, 0.88) 100%),
+    url("https://images.pexels.com/photos/9651410/pexels-photo-9651410.jpeg?auto=compress&cs=tinysrgb&w=900") center / cover no-repeat;
+  pointer-events: none;
+}
+
+.dineout-content {
+  position: relative;
+  z-index: 1;
+}
+
+.cafe-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cafe-mini {
+  position: relative;
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #312e81, #5b21b6);
+  box-shadow: var(--shadow-sm);
+}
+
+.cafe-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cafe-mini span {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 16px 6px 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  line-height: 1.15;
+}
+
+.staff-menu-thumb {
+  position: relative;
+  width: 132px;
+  height: 88px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #ffe8d6, #fc8019);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.staff-menu-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.staff-menu-thumb span {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 14px 8px 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.76));
 }
 
 .dineout-card .streak-kicker { color: #d8b4fe; }

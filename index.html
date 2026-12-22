@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Swiggy FlexiMess — Interactive Prototype (Food for Thought 2.0)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="shortcut icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -259,19 +261,37 @@
             <!-- Phone Tab: DINEOUT & HISTORY -->
             <div class="app-tab" id="tab-impact">
               <div class="card dineout-card">
-                <div class="row-between">
-                  <div>
-                    <div class="streak-kicker">WEEKEND FLEXIDINE BANK</div>
-                    <h3 id="dineoutBankAmount">₹80 Banked</h3>
+                <div class="dineout-bg" aria-hidden="true"></div>
+                <div class="dineout-content">
+                  <div class="row-between">
+                    <div>
+                      <div class="streak-kicker">WEEKEND FLEXIDINE BANK</div>
+                      <h3 id="dineoutBankAmount">₹80 Banked</h3>
+                    </div>
+                    <span class="dine-pill">Dineout +20%</span>
                   </div>
-                  <span class="dine-pill">Dineout +20%</span>
+                  <p class="card-note">
+                    Convert weekday skipped mess credits into a Friday night outing at partner cafes near VIT Vellore.
+                  </p>
+                  <div class="dine-chips">
+                    <span>Café Zero Degree</span>
+                    <span>Taru's Kitchen</span>
+                    <span>Limelight Lounge</span>
+                  </div>
                 </div>
-                <p class="card-note">
-                  Convert weekday skipped mess credits into a Friday night outing at partner cafes near VIT Vellore.
-                </p>
-                <div class="dine-chips">
+              </div>
+
+              <div class="cafe-strip">
+                <div class="cafe-mini">
+                  <img src="https://images.pexels.com/photos/18177440/pexels-photo-18177440.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Café Zero Degree ambiance" loading="lazy" onerror="this.style.display='none'" />
                   <span>Café Zero Degree</span>
+                </div>
+                <div class="cafe-mini">
+                  <img src="https://images.pexels.com/photos/5902954/pexels-photo-5902954.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Taru's Kitchen pizza night" loading="lazy" onerror="this.style.display='none'" />
                   <span>Taru's Kitchen</span>
+                </div>
+                <div class="cafe-mini">
+                  <img src="https://images.pexels.com/photos/31071253/pexels-photo-31071253.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Limelight Lounge dining" loading="lazy" onerror="this.style.display='none'" />
                   <span>Limelight Lounge</span>
                 </div>
               </div>
@@ -428,6 +448,10 @@
               <span class="hc-pill orange"><i style="background:#fc8019"></i> Skipped Early: <strong id="staffPillSkipped">87</strong></span>
               <span class="hc-pill dark"><i style="background:#1c1c1c"></i> Waste Saved: <strong id="staffPillWaste">30.5 kg</strong></span>
             </div>
+          </div>
+          <div class="staff-menu-thumb">
+            <img src="https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tonight's Special Veg Thali" loading="lazy" onerror="this.style.display='none'" />
+            <span>Tonight's Thali</span>
           </div>
         </div>
 

@@ -8,6 +8,7 @@ const COMBOS = [
     vendor: "Behrouz Biryani · FSSAI Verified",
     eta: "8:00 PM Batch Drop",
     price: 199,
+    img: "https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=400",
   },
   {
     id: "bowl",
@@ -15,6 +16,7 @@ const COMBOS = [
     vendor: "The Bowl Company · FSSAI Verified",
     eta: "8:00 PM Batch Drop",
     price: 179,
+    img: "https://images.pexels.com/photos/9609859/pexels-photo-9609859.jpeg?auto=compress&cs=tinysrgb&w=400",
   },
   {
     id: "wrap",
@@ -22,6 +24,7 @@ const COMBOS = [
     vendor: "Faasos · FSSAI Verified",
     eta: "8:00 PM Batch Drop",
     price: 169,
+    img: "assets/wrap-meal.jpg",
   },
 ];
 
@@ -244,9 +247,14 @@ function renderOrderTab() {
     const sel = c.id === state.selectedComboId ? "selected" : "";
     return `
       <div class="combo-item ${sel}" data-combo="${c.id}">
-        <div>
-          <strong>${state.groupOrder ? "4× " : ""}${c.title}</strong>
-          <small>${c.vendor} · ${state.batchDrop ? c.eta : "Solo (~35 min)"}</small>
+        <div class="combo-left">
+          <div class="combo-thumb">
+            <img src="${c.img}" alt="${c.title}" loading="lazy" onerror="this.style.display='none'" />
+          </div>
+          <div>
+            <strong>${state.groupOrder ? "4× " : ""}${c.title}</strong>
+            <small>${c.vendor} · ${state.batchDrop ? c.eta : "Solo (~35 min)"}</small>
+          </div>
         </div>
         <div class="combo-price">
           <span class="mrp">₹${sub}</span>
