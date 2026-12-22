@@ -697,7 +697,7 @@ function runGuardScan(type) {
     box.innerHTML = `
       <div class="sr-icon">✓</div>
       <div class="sr-title">ALLOW ENTRY — MEAL ACTIVE</div>
-      <div class="sr-desc">Priya Nair (23BDS1108) verified in 0.4s. Zero NFC hardware needed.</div>
+      <div class="sr-desc">Priya Nair (23BDS1108) verified in 0.4s via rotating dynamic QR.</div>
     `;
     state.logs.unshift({
       name: "Priya Nair (23BDS1108)",

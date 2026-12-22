@@ -30,7 +30,7 @@
 | **Who is it for?** | Residential college hostel students, private PGs, mess caterers, and Swiggy. |
 | **What problem does it solve?** | **The Double-Pay Penalty** — students pre-pay fixed mess fees yet skip meals regularly, while messes cook blindly and waste food. |
 | **How does it work?** | Before the **4:00 PM cooking cutoff**, a student taps *Skip Dinner* in Swiggy. The mess cuts waste using the early headcount, and the student unlocks **₹40 FlexiCredit**. |
-| **Why zero hardware?** | Uses a **15-second rotating dynamic QR** in the app (offline-ready TOTP token) instead of expensive NFC readers or turnstiles. |
+| **Why zero hardware?** | Uses a **15-second rotating dynamic QR** in the app (offline-ready TOTP token) running on any guard smartphone or tablet. |
 | **Why does the mess say yes?** | Fixed costs stay **100% protected**, skips are capped at **6/month**, and the caterer keeps **+₹10 bonus margin** per early skip saved. |
 | **Why does Swiggy win?** | **3×/day app habit loop**, 4-hour advance demand forecasting, **₹0 batched 8 PM drops**, and **+₹14 CM/order** (vs. `−₹23` cold promos). |
 
@@ -38,11 +38,11 @@
 
 ## 2. Problem & Strategic Pivot
 
-Most campus food-tech pitches default to *NFC pay-per-meal*. FlexiMess intentionally **rejects** that approach after testing real mess economics:
+FlexiMess is designed around real hostel mess economics rather than rigid traditional billing or pure pay-per-meal software:
 
-| Dimension | Naive "NFC Pay-Per-Meal" | **Swiggy FlexiMess (This Design)** |
+| Dimension | Traditional Pay-Per-Meal Billing | **Swiggy FlexiMess (This Design)** |
 | :--- | :--- | :--- |
-| **Hardware Cost** | NFC readers, tags, wiring (high capex) | **Zero hardware** — dynamic in-app QR |
+| **Deployment Cost** | Extra hardware, wiring & IT setup | **Zero hardware** — dynamic in-app QR |
 | **Caterer Economics** | Breaks fixed-cost & breakage revenue | **Protected** (fixed costs kept + 6 skips/mo cap) |
 | **Food Waste** | No headcount signal before cooking | **Accurate headcount 4 hrs early** |
 | **Swiggy Core Fit** | Isolated campus ERP/SaaS tool | **Direct Delivery + Group Order + Dineout engine** |
@@ -149,7 +149,7 @@ stateDiagram-v2
 
 ## 5. Business Model & Unit Economics
 
-> **Important:** All financial figures below are **illustrative baseline assumptions** modeled for a typical Indian residential college (`₹50` nominal dinner, `₹200` AOV). Replace them with your real campus survey values in `PITCH_DECK_COPY.md` before final submission.
+> **Important:** All financial figures and campus benchmarks (`~68%*` skip rate, `~₹1,850/mo*` outside spend, `4.2/5*` target interest, `₹50` nominal dinner, `₹200` AOV) are **illustrative demo assumptions** modeled on VIT Vellore's residential hostel context (public annual combined room + Veg / Non-Veg / Special Mess packages run ~₹1.34L–₹2.0L+/year across ~10 months). Always replace `*` benchmarks with your real Google Form primary survey data (`n = ...`) before submitting.
 
 ### A. Per-Skipped-Dinner Rupee Split (`₹50` Nominal Meal)
 
