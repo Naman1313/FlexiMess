@@ -298,12 +298,234 @@ function renderImpactTab() {
     .join("");
 }
 
+function renderDonutSvg(svgEl, segments, radius, strokeWidth, cx, cy) {
+  const circ = 2 * Math.PI * radius;
+  let offset = 0;
+  const total = segments.reduce((sum, s) => sum + s.value, 0) || 1;
+  let out = `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#eef0f3" stroke-width="${strokeWidth}"/>`;
+
+  segments.forEach((seg) => {
+    const frac = seg.value / total;
+    const dash = Math.max(0, frac * circ);
+    out += `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${seg.color}" stroke-width="${strokeWidth}"
+      stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"
+      transform="rotate(-90 ${cx} ${cy})" style="transition: stroke-dasharray 0.4s ease, stroke-dashoffset 0.4s ease;"/>`;
+    offset += dash;
+  });
+
+  svgEl.innerHTML = out;
+}
+
+function renderStaffHeadcountDonut() {
+  const eatingPct = (state.staffEating / 500) * 100;
+  renderDonutSvg(
+    $("staffHeadcountDonut"),
+    [
+      { value: state.staffEating, color: "#1ba672" },
+      { value: state.staffSkipped, color: "#fc8019" },
+    ],
+    44,
+    13,
+    60,
+    60
+  );
+  $("staffDonutPct").textContent = `${eatingPct.toFixed(1)}%`;
+  $("staffPillEating").textContent = state.staffEating;
+  $("staffPillSkipped").textContent = state.staffSkipped;
+  $("staffPillWaste").textContent = `${(state.staffSkipped * 0.35).toFixed(1)} kg`;
+}
+
+function renderMealSplitChart() {
+  const segs = [
+    { label: "Fixed Cost Kept", sub: "Staff, rent & utilities (100%)", value: 20, color: "#3d4152" },
+    { label: "Caterer Bonus", sub: "Extra profit on avoided waste", value: 10, color: "#1ba672" },
+    { label: "Mess Rebate Pool", sub: "Seeds Swiggy FlexiCredit", value: 20, color: "#fc8019" },
+  ];
+
+  renderDonutSvg($("mealSplitDonut"), segs, 56, 20, 80, 80);
+
+  $("mealSplitLegend").innerHTML = segs
+    .map(
+      (s) => `
+      <div class="legend-item">
+        <div class="legend-left">
+          <span class="legend-swatch" style="background:${s.color}"></span>
+          <div>
+            <strong>${s.label}</strong>
+            <small>${s.sub}</small>
+          </div>
+        </div>
+        <div class="legend-val">₹${s.value}<small>${(s.value / 50) * 100}%</small></div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function renderCmComparisonChart() {
+  const categories = [
+    { label: "Revenue", reg: 46, flex: 46 },
+    { label: "Fulfillment", reg: -34, flex: -22 },
+    { label: "Swiggy Promo", reg: -35, flex: -10 },
+    { label: "Net CM", reg: -23, flex: 14 },
+  ];
+
+  const W = 460;
+  const H = 205;
+  const padL = 36;
+  const padR = 14;
+  const padT = 18;
+  const padB = 30;
+  const maxAbs = 52;
+  const plotH = H - padT - padB;
+  const zeroY = padT + (maxAbs / (maxAbs * 2)) * plotH;
+  const yScale = (val) => zeroY - (val / (maxAbs * 2)) * plotH;
+  const groupW = (W - padL - padR) / categories.length;
+  const barW = 28;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Contribution margin comparison chart">`;
+
+  // Horizontal grid lines
+  [-40, -20, 0, 20, 40].forEach((tick) => {
+    const y = yScale(tick);
+    const stroke = tick === 0 ? "#475569" : "#e5e7eb";
+    const dash = tick === 0 ? "" : 'stroke-dasharray="3 3"';
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${stroke}" stroke-width="${tick === 0 ? 1.4 : 1}" ${dash}/>`;
+    svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b" font-weight="600">${tick > 0 ? "+" : ""}${tick}</text>`;
+  });
+
+  categories.forEach((c, i) => {
+    const cx = padL + groupW * i + groupW / 2;
+
+    const drawBar = (val, x, color) => {
+      const yVal = yScale(val);
+      const top = Math.min(zeroY, yVal);
+      const h = Math.max(2, Math.abs(yVal - zeroY));
+      const labelY = val >= 0 ? top - 5 : top + h + 11;
+      const lblColor = c.label === "Net CM" ? (val >= 0 ? "#15803d" : "#b91c1c") : "#334155";
+      const txt = `${val > 0 ? "+" : ""}₹${val}`.replace("₹-", "-₹");
+      return `
+        <rect x="${x}" y="${top}" width="${barW}" height="${h}" rx="4" fill="${color}"/>
+        <text x="${x + barW / 2}" y="${labelY}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${lblColor}">${txt}</text>
+      `;
+    };
+
+    const flexColor = c.label === "Net CM" ? "#1ba672" : "#fc8019";
+    const regColor = c.label === "Net CM" ? "#e23744" : "#94a3b8";
+
+    svg += drawBar(c.reg, cx - barW - 3, regColor);
+    svg += drawBar(c.flex, cx + 3, flexColor);
+    svg += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${c.label}</text>`;
+  });
+
+  svg += `</svg>`;
+  $("cmBarChartWrap").innerHTML = svg;
+}
+
+function renderWeeklyTrendChart() {
+  const todayWaste = Number((state.staffSkipped * 0.35).toFixed(1));
+  const days = [
+    { d: "Mon", val: 24.5 },
+    { d: "Tue", val: 29.8 },
+    { d: "Wed", val: 38.2 },
+    { d: "Thu", val: 26.6 },
+    { d: "Fri", val: 32.9 },
+    { d: "Sat", val: 21.0 },
+    { d: "Today", val: todayWaste, live: true },
+  ];
+
+  const W = 900;
+  const H = 200;
+  const padL = 44;
+  const padR = 26;
+  const padT = 22;
+  const padB = 34;
+  const maxY = 45;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const xAt = (i) => padL + (i / (days.length - 1)) * plotW;
+  const yAt = (v) => padT + plotH - (v / maxY) * plotH;
+
+  const pts = days.map((p, i) => ({ ...p, x: xAt(i), y: yAt(p.val) }));
+  const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+  const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${padT + plotH} L ${pts[0].x.toFixed(1)} ${padT + plotH} Z`;
+  const targetY = yAt(28);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly food waste avoided trend">
+    <defs>
+      <linearGradient id="wasteGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fc8019" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#fc8019" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>`;
+
+  [0, 15, 30, 45].forEach((t) => {
+    const y = yAt(t);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-width="1"/>`;
+    svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">${t} kg</text>`;
+  });
+
+  // Target dashed line
+  svg += `<line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+
+  // Area & Line
+  svg += `<path d="${areaPath}" fill="url(#wasteGrad)"/>`;
+  svg += `<path d="${linePath}" fill="none" stroke="#fc8019" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  pts.forEach((p) => {
+    const fill = p.live ? "#1ba672" : "#fc8019";
+    const r = p.live ? 7 : 5;
+    svg += `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="2.5"/>`;
+    svg += `<text x="${p.x}" y="${p.y - 12}" text-anchor="middle" font-size="11" font-weight="800" fill="${p.live ? "#0b5d40" : "#1e293b"}">${p.val.toFixed(1)}</text>`;
+    svg += `<text x="${p.x}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="${p.live ? "800" : "600"}" fill="${p.live ? "#0b5d40" : "#475569"}">${p.d}${p.live ? " ●" : ""}</text>`;
+  });
+
+  svg += `</svg>`;
+  $("weeklyTrendChartWrap").innerHTML = svg;
+}
+
+function renderScaleBarChart(catererBonus, rebatePool, netCm) {
+  const items = [
+    { label: "Rebate Pool", value: rebatePool, color: "#fc8019" },
+    { label: "Caterer Bonus", value: catererBonus, color: "#1ba672" },
+    { label: "Swiggy Net CM", value: netCm, color: "#3b82f6" },
+  ];
+  const maxVal = Math.max(1000, rebatePool * 1.15);
+  const W = 380;
+  const H = 138;
+  const padL = 14;
+  const padR = 14;
+  const padT = 20;
+  const padB = 26;
+  const plotH = H - padT - padB;
+  const slotW = (W - padL - padR) / items.length;
+  const barW = 54;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly campus value split bar chart">`;
+  svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1.2"/>`;
+
+  items.forEach((item, i) => {
+    const cx = padL + slotW * i + slotW / 2;
+    const h = Math.max(6, (item.value / maxVal) * plotH);
+    const y = padT + plotH - h;
+    const kText = item.value >= 100000 ? `₹${(item.value / 100000).toFixed(2)}L` : `₹${Math.round(item.value / 1000)}k`;
+    svg += `<rect x="${cx - barW / 2}" y="${y}" width="${barW}" height="${h}" rx="6" fill="${item.color}"/>`;
+    svg += `<text x="${cx}" y="${y - 5}" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">${kText}</text>`;
+    svg += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${item.label}</text>`;
+  });
+
+  svg += `</svg>`;
+  $("scaleBarChartWrap").innerHTML = svg;
+}
+
 function renderStaffView() {
   $("staffEatingCount").textContent = state.staffEating;
   $("staffSkippedCount").textContent = state.staffSkipped;
   const pct = ((state.staffSkipped / 500) * 100).toFixed(1);
   $("staffSkipPct").textContent = `${pct}% opted out early`;
   $("staffWasteKg").textContent = `${(state.staffSkipped * 0.35).toFixed(1)} kg`;
+
+  renderStaffHeadcountDonut();
 
   const arjunTag = $("arjunLiveTag");
   arjunTag.textContent = state.skippedTonight ? "LIVE: SKIPPED" : "LIVE: ACTIVE";
@@ -369,6 +591,8 @@ function renderAdminSimulator() {
   $("simOrders").textContent = orders.toLocaleString("en-IN");
   $("simNetCm").textContent = `+${formatINR(netCm)} / mo`;
   $("simAnnualGmv").textContent = `₹${annualGmvL.toFixed(1)} L / yr`;
+
+  renderScaleBarChart(catererBonus, rebatePool, netCm);
 }
 
 function renderAll() {
@@ -377,6 +601,9 @@ function renderAll() {
   renderOrderTab();
   renderImpactTab();
   renderStaffView();
+  renderMealSplitChart();
+  renderCmComparisonChart();
+  renderWeeklyTrendChart();
   renderDishChart();
   renderAdminSimulator();
 }
