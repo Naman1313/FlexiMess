@@ -255,7 +255,7 @@ stateDiagram-v2
 
 ## 5. Business Model & Unit Economics
 
-> **Important:** All financial figures and campus benchmarks (`~68%*` skip rate, `~₹1,850/mo*` outside spend, `4.2/5*` target interest, `₹50` nominal dinner, `₹200` AOV) are **illustrative demo assumptions** modeled on VIT Vellore's residential hostel context (public annual combined room + Veg / Non-Veg / Special Mess packages run ~₹1.34L–₹2.0L+/year across ~10 months). Always replace `*` benchmarks with your real Google Form primary survey data (`n = ...`) before submitting.
+> **Important:** All financial figures and campus benchmarks (`~68%*` skip rate, `~₹1,850/mo*` outside spend, `4.2/5*` target interest, `₹50` nominal dinner, `₹200` AOV) are **illustrative demo assumptions** modeled for Indian residential university hostel & mess contexts (such as VIT Vellore).
 
 ### A. Per-Skipped-Dinner Rupee Split (`₹50` Nominal Meal)
 
@@ -336,10 +336,12 @@ Open `index.html` and use the **top sticky role switcher** to walk through all 3
 
 ```text
 Swiggy/
+├── assets/
+│   ├── favicon.svg     # Custom Swiggy-orange FlexiMess browser tab icon
+│   └── wrap-meal.jpg   # Local food photo for the dinner combo card
 ├── index.html          # Semantic layout for all 3 roles + mobile frame + chart containers
 ├── styles.css          # Swiggy-native design tokens, responsive grids, phone shell & chart styles
 ├── app.js              # Shared reactive state, QR generator, 5 SVG charts, timers & demo actions
-├── PITCH_DECK_COPY.md  # Word-for-word 5-slide deck copy, video script & 5-question survey template
 └── README.md           # Complete project guide, working map & architecture documentation
 ```
 
@@ -356,7 +358,7 @@ No `npm install`, bundler, or server is required.
    - Switch to **`3. Mess Admin`** → highlight the **Weekly Trend**, **Dish Skip Heatmap**, and drag the **Campus Size Simulator** slider (`500 → 5,000`).
    - Return to **`1. Student App` → `Order`**, toggle **`Group Order (4 Roommates)`**, and show **`₹0` 8 PM Batch Drop** checkout.
 3. **Reset anytime:** Click **`Reset Demo`** in the top-right bar.
-4. **Capture Slide 3 screenshots & video:** Follow the timed script in [`PITCH_DECK_COPY.md`](./PITCH_DECK_COPY.md).
+4. **Capture screenshots & demo video:** Use the 3 role tabs (`1. Student App`, `2. Mess Staff QR`, `3. Mess Admin`) to record a crisp 60–90 second walkthrough showing the live cross-role sync.
 
 ---
 
@@ -419,4 +421,4 @@ flowchart LR
 
 ---
 
-*Built for **Swiggy Food for Thought 2.0** · Prototype v1.0 · Open `index.html` to explore.*
+*Built by **Team Decrypted Dynamos** (VIT Bhopal) for **Swiggy Food for Thought 2.0** · Prototype v1.0 · Open `index.html` to explore.*
