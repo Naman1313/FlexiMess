@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy FlexiMess — Interactive Prototype (Food for Thought 2.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Presentation Control Bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+          <path d="M12 2C7.8 2 4.5 5.3 4.5 9.4c0 4.6 5.2 10.6 7 12.4a.7.7 0 0 0 1 0c1.8-1.8 7-7.8 7-12.4C19.5 5.3 16.2 2 12 2Z" fill="#fff"/>
+          <path d="M12.2 6.8c-1.5 0-2.7 1.1-2.7 2.5 0 1.4 1.1 2 2.4 2.2.9.2 1.3.5 1.3 1.1 0 .6-.5 1.1-1.3 1.1-.8 0-1.4-.4-1.7-1.1l-1.3.7c.5 1.1 1.6 1.8 3 1.8 1.6 0 2.9-1.1 2.9-2.6 0-1.5-1-2.1-2.5-2.4-.8-.2-1.2-.5-1.2-1 0-.5.4-.9 1.1-.9.6 0 1.1.3 1.4.8l1.2-.8c-.5-.9-1.4-1.4-2.6-1.4Z" fill="#FC8019"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Swiggy <strong>FlexiMess</strong></span>
+        <span class="brand-sub">Food for Thought 2.0 · Interactive Prototype</span>
+      </div>
+    </div>
+
+    <nav class="role-switcher" aria-label="Prototype role view">
+      <button class="role-btn active" data-role="student" id="roleBtnStudent">
+        <span class="role-dot"></span>
+        <span>1. Student App</span>
+      </button>
+      <button class="role-btn" data-role="staff" id="roleBtnStaff">
+        <span class="role-dot"></span>
+        <span>2. Mess Staff QR</span>
+      </button>
+      <button class="role-btn" data-role="admin" id="roleBtnAdmin">
+        <span class="role-dot"></span>
+        <span>3. Mess Admin</span>
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <span class="sync-pill" title="All 3 role views share live state">
+        <span class="sync-pulse"></span> Live Sync
+      </span>
+      <button class="btn-ghost" id="resetDemoBtn" title="Reset prototype state">Reset Demo</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ==================== VIEW 1: STUDENT APP ==================== -->
+    <section class="role-view active" id="view-student">
+      <div class="student-layout">
+        <!-- Mobile Phone Frame -->
+        <div class="phone-shell">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-statusbar">
+            <span>3:14 PM</span>
+            <span class="status-icons">
+              <span class="sig">5G</span>
+              <span class="batt"><i style="width:82%"></i></span>
+            </span>
+          </div>
+
+          <div class="phone-screen" id="phoneScreen">
+            <!-- Internal Swiggy Sub-header -->
+            <div class="app-header">
+              <div class="loc-row">
+                <div class="loc-pin">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="#FC8019"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
+                </div>
+                <div>
+                  <div class="loc-title">Block L · Men's Hostel</div>
+                  <div class="loc-sub">VIT Vellore · Verified Student ID</div>
+                </div>
+              </div>
+              <span class="student-chip">Student Rewards</span>
+            </div>
+
+            <!-- Phone Tab: HOME (FlexiMess) -->
+            <div class="app-tab active" id="tab-home">
+              <!-- Live Hero Dinner Card -->
+              <div class="hero-card" id="heroDinnerCard">
+                <div class="hero-top">
+                  <span class="live-badge" id="dinnerStatusBadge">MESS DINNER · ACTIVE</span>
+                  <span class="cutoff-timer" id="cutoffTimer">Cutoff 4:00 PM · 45:12</span>
+                </div>
+                <h2 class="hero-title">Tonight's Mess Dinner</h2>
+                <p class="hero-sub">7:00 PM – 9:00 PM · Special Veg Menu</p>
+
+                <div class="menu-chips">
+                  <span>Dal Tadka</span>
+                  <span>Aloo Gobhi</span>
+                  <span>Jeera Rice</span>
+                  <span>4 Roti</span>
+                  <span>Sweet Boondi</span>
+                </div>
+
+                <div class="hero-cta-area" id="heroCtaArea">
+                  <!-- Populated dynamically by JS -->
+                </div>
+              </div>
+
+              <!-- Monthly Metrics Strip -->
+              <div class="stats-strip">
+                <div class="stat-mini">
+                  <div class="stat-mini-val" id="homeWalletVal">₹80</div>
+                  <div class="stat-mini-lbl">FlexiCredit</div>
+                </div>
+                <div class="stat-mini-div"></div>
+                <div class="stat-mini">
+                  <div class="stat-mini-val" id="homeSkipsVal">3 / 6</div>
+                  <div class="stat-mini-lbl">Skips Used</div>
+                </div>
+                <div class="stat-mini-div"></div>
+                <div class="stat-mini">
+                  <div class="stat-mini-val" id="homeWasteVal">1.05 kg</div>
+                  <div class="stat-mini-lbl">Food Saved</div>
+                </div>
+              </div>
+
+              <!-- Monthly Cap Progress -->
+              <div class="card compact">
+                <div class="row-between">
+                  <span class="card-title-sm">Monthly Skip Cap (Protects Mess)</span>
+                  <span class="cap-text" id="capLabel">3 left this month</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="capProgressFill" style="width: 50%"></div>
+                </div>
+                <p class="card-note">Capped at 6 skips/mo so your mess keeps ~80% guaranteed volume &amp; zero fixed-cost loss.</p>
+              </div>
+
+              <!-- Zero-Waste Campus Streak -->
+              <div class="card streak-card">
+                <div class="row-between">
+                  <div>
+                    <div class="streak-kicker">CAMPUS STREAKS × ZERO WASTE</div>
+                    <div class="streak-title" id="campusWasteTitle">VIT saved 1,420.5 kg this month</div>
+                  </div>
+                  <div class="streak-badge" id="streakBadge">4 / 5</div>
+                </div>
+                <div class="streak-dots" id="streakDots">
+                  <i class="done"></i>
+                  <i class="done"></i>
+                  <i class="done"></i>
+                  <i class="done"></i>
+                  <i></i>
+                </div>
+                <p class="card-note">1 more smart skip unlocks a bonus <strong>₹50 Weekend Dineout Pass</strong>.</p>
+              </div>
+
+              <!-- Quick Action Row -->
+              <div class="quick-grid">
+                <button class="quick-tile" data-jump-tab="qr">
+                  <span class="qt-icon green">QR</span>
+                  <strong>Mess QR Pass</strong>
+                  <small>Zero NFC needed</small>
+                </button>
+                <button class="quick-tile" data-jump-tab="order">
+                  <span class="qt-icon orange">₹</span>
+                  <strong>Use Credit</strong>
+                  <small>Batched ₹0 drop</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone Tab: DYNAMIC QR PASS -->
+            <div class="app-tab" id="tab-qr">
+              <div class="qr-card" id="qrStatusCard">
+                <div class="qr-pill" id="qrStatusPill">MEAL ACTIVE · ENTRY ALLOWED</div>
+                <h3>Arjun Mehta</h3>
+                <p class="qr-meta">Reg: 23BCE1042 · Block L Mess · Dinner Slot</p>
+
+                <div class="qr-frame" id="qrFrame">
+                  <svg id="dynamicQrSvg" viewBox="0 0 210 210" width="188" height="188" aria-label="Dynamic QR Pass"></svg>
+                </div>
+
+                <div class="qr-refresh-wrap">
+                  <div class="row-between">
+                    <span class="qr-tok" id="qrTokenText">TOKEN #FXM-8841</span>
+                    <span class="qr-sec" id="qrTimerText">Refreshes in 15s</span>
+                  </div>
+                  <div class="progress-track thin">
+                    <div class="progress-fill green" id="qrRefreshBar" style="width: 100%"></div>
+                  </div>
+                </div>
+
+                <p class="qr-hint" id="qrHintText">
+                  Anti-screenshot dynamic QR. Works offline in basement messes via cached TOTP token.
+                </p>
+
+                <button class="btn-primary full" id="simulateGuardScanBtn">
+                  Simulate Guard Scanning This QR →
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone Tab: ORDER & REDEEM -->
+            <div class="app-tab" id="tab-order">
+              <div class="order-banner">
+                <div>
+                  <div class="ob-kicker">FLEXIMESS DINNER DROPS</div>
+                  <div class="ob-title" id="orderWalletBanner">₹80 FlexiCredit Available</div>
+                </div>
+                <button class="btn-tiny" id="bankDineoutBtn">Bank ₹40 → Dineout</button>
+              </div>
+
+              <!-- Ecosystem Toggles -->
+              <div class="toggle-group">
+                <label class="toggle-row">
+                  <div>
+                    <strong>Group Order (4 Roommates)</strong>
+                    <small>Pool 4 × ₹40 FlexiCredits into 1 hostel cart</small>
+                  </div>
+                  <input type="checkbox" id="groupOrderToggle" />
+                  <span class="switch"></span>
+                </label>
+                <label class="toggle-row">
+                  <div>
+                    <strong>Scheduled Batch Drop · 8:00 PM</strong>
+                    <small>Pre-routed via 4 PM opt-out · ₹0 Delivery Fee</small>
+                  </div>
+                  <input type="checkbox" id="batchDropToggle" checked />
+                  <span class="switch"></span>
+                </label>
+              </div>
+
+              <div class="section-lbl">FSSAI-Verified Dinner Combos</div>
+              <div class="combo-list" id="comboList">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Checkout Summary -->
+              <div class="checkout-box" id="checkoutBox">
+                <div class="bill-row">
+                  <span>Item Total <em id="billModeTag">(Solo)</em></span>
+                  <span id="billSubtotal">₹199</span>
+                </div>
+                <div class="bill-row green">
+                  <span>FlexiCredit Applied</span>
+                  <span id="billDiscount">−₹40</span>
+                </div>
+                <div class="bill-row">
+                  <span>Delivery Fee <em id="billBatchTag">(8 PM Batch)</em></span>
+                  <span id="billDelivery">₹0</span>
+                </div>
+                <div class="bill-row total">
+                  <span>To Pay</span>
+                  <span id="billTotal">₹159</span>
+                </div>
+                <button class="btn-primary full" id="placeOrderBtn">
+                  Place Batched Order · ₹159
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone Tab: DINEOUT & HISTORY -->
+            <div class="app-tab" id="tab-impact">
+              <div class="card dineout-card">
+                <div class="row-between">
+                  <div>
+                    <div class="streak-kicker">WEEKEND FLEXIDINE BANK</div>
+                    <h3 id="dineoutBankAmount">₹80 Banked</h3>
+                  </div>
+                  <span class="dine-pill">Dineout +20%</span>
+                </div>
+                <p class="card-note">
+                  Convert weekday skipped mess credits into a Friday night outing at partner cafes near VIT Vellore.
+                </p>
+                <div class="dine-chips">
+                  <span>Café Zero Degree</span>
+                  <span>Taru's Kitchen</span>
+                  <span>Limelight Lounge</span>
+                </div>
+              </div>
+
+              <div class="section-lbl">Recent FlexiMess Activity</div>
+              <div class="history-list" id="historyList">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Bottom Nav -->
+          <nav class="phone-nav" aria-label="Swiggy app navigation">
+            <button class="pnav-btn active" data-tab="home">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+              <span>FlexiMess</span>
+            </button>
+            <button class="pnav-btn" data-tab="qr">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg>
+              <span>QR Pass</span>
+            </button>
+            <button class="pnav-btn" data-tab="order">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Order</span>
+            </button>
+            <button class="pnav-btn" data-tab="impact">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 15 8.5 22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l7-.8L12 2Z"/></svg>
+              <span>Dineout</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Side Presenter & Live Unit Economics Panel -->
+        <aside class="side-panel">
+          <div class="panel-card">
+            <div class="panel-kicker">JUDGE VIEW · LIVE UNIT ECONOMICS</div>
+            <h3>Why Every ₹50 Skipped Meal Makes Money</h3>
+            <p class="panel-desc">Illustrative model per skipped dinner declared before the 4:00 PM cutoff.</p>
+
+            <div class="waterfall">
+              <div class="wf-row">
+                <span>Mess Nominal Dinner Fee</span>
+                <strong>₹50</strong>
+              </div>
+              <div class="wf-bar"><i style="width:100%; background:#1C1C1C"></i></div>
+
+              <div class="wf-row">
+                <span>Fixed Cost Kept by Caterer</span>
+                <strong>₹20 <small>(100%)</small></strong>
+              </div>
+              <div class="wf-bar"><i style="width:40%; background:#686B78"></i></div>
+
+              <div class="wf-row">
+                <span>Caterer Bonus Margin (Waste Saved)</span>
+                <strong class="txt-green">+₹10</strong>
+              </div>
+              <div class="wf-bar"><i style="width:20%; background:#1BA672"></i></div>
+
+              <div class="wf-row">
+                <span>Mess Rebate Pool → Swiggy Credit</span>
+                <strong class="txt-orange">₹20</strong>
+              </div>
+              <div class="wf-bar"><i style="width:40%; background:#FC8019"></i></div>
+
+              <div class="wf-divider"></div>
+
+              <div class="wf-row">
+                <span>Swiggy + Restaurant Co-Fund</span>
+                <strong class="txt-orange">+₹20 <small>(₹10 each)</small></strong>
+              </div>
+              <div class="wf-total">
+                <span>Student Unlocks</span>
+                <strong>₹40 FlexiCredit</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-kicker">CONTRIBUTION MARGIN · ₹200 AOV</div>
+            <div class="cm-compare">
+              <div class="cm-box loss">
+                <span>Regular Flat Promo</span>
+                <strong>−₹23</strong>
+                <small>₹34 solo delivery · ₹35 burn</small>
+              </div>
+              <div class="cm-box gain">
+                <span>FlexiMess Batched</span>
+                <strong>+₹14</strong>
+                <small>₹22 batch drop · ₹10 Swiggy share</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card tip-card">
+            <div class="panel-kicker">TRY THE LIVE 3-ROLE SYNC</div>
+            <ol class="demo-steps">
+              <li>Click <strong>Skip Dinner &amp; Unlock ₹40</strong> on the phone.</li>
+              <li>Switch to <strong>2. Mess Staff QR</strong> to see the fraud block &amp; waste update live.</li>
+              <li>Check <strong>3. Mess Admin</strong> to see caterer bonus profit &amp; dish skip rate move!</li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MESS STAFF QR SCANNER ==================== -->
+    <section class="role-view" id="view-staff">
+      <div class="dashboard-wrap">
+        <div class="dash-header">
+          <div>
+            <span class="dash-kicker">ZERO-HARDWARE TABLET / PHONE MODE</span>
+            <h1>Block L Mess · Dinner Check-In Scanner</h1>
+            <p class="dash-sub">Live headcount locked at 4:00 PM cutoff · Prevents double-dipping (skip + still eat).</p>
+          </div>
+          <span class="status-pill-live">Dinner Slot: 7:00 – 9:00 PM</span>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <span class="kpi-lbl">Total Enrolled</span>
+            <strong class="kpi-val">500</strong>
+            <small class="kpi-foot">Men's Hostel Block L</small>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-lbl">Expected Eating</span>
+            <strong class="kpi-val txt-green" id="staffEatingCount">413</strong>
+            <small class="kpi-foot">Cook exact qty — zero guesswork</small>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-lbl">Pre-Cutoff Skips</span>
+            <strong class="kpi-val txt-orange" id="staffSkippedCount">87</strong>
+            <small class="kpi-foot" id="staffSkipPct">17.4% opted out early</small>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-lbl">Waste Avoided Tonight</span>
+            <strong class="kpi-val" id="staffWasteKg">30.5 kg</strong>
+            <small class="kpi-foot">~0.35 kg per skipped meal</small>
+          </div>
+        </div>
+
+        <div class="staff-grid">
+          <div class="panel-card scanner-panel">
+            <div class="panel-kicker">SIMULATE STUDENT QR SCAN</div>
+            <h3>Tap a Student ID to Verify Entry (&lt;1s)</h3>
+
+            <div class="scan-buttons">
+              <button class="scan-btn" id="scanArjunBtn">
+                <div>
+                  <strong>Arjun Mehta</strong>
+                  <small>23BCE1042 · Synced from Student App</small>
+                </div>
+                <span class="scan-tag" id="arjunLiveTag">LIVE: ACTIVE</span>
+              </button>
+
+              <button class="scan-btn" id="scanPriyaBtn">
+                <div>
+                  <strong>Priya Nair</strong>
+                  <small>23BDS1108 · Did not opt out</small>
+                </div>
+                <span class="scan-tag ok">ACTIVE</span>
+              </button>
+
+              <button class="scan-btn" id="scanRohanBtn">
+                <div>
+                  <strong>Rohan Verma</strong>
+                  <small>23BEE0824 · Duplicate screenshot test</small>
+                </div>
+                <span class="scan-tag warn">USED 7:12 PM</span>
+              </button>
+            </div>
+
+            <div class="scan-result idle" id="scanResultBox">
+              <div class="sr-icon">◎</div>
+              <div class="sr-title">Ready to scan next student</div>
+              <div class="sr-desc">Select any student above to run real-time anti-fraud QR verification.</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-kicker">TONIGHT'S VERIFICATION LOG</div>
+            <h3>Live Entry &amp; Fraud Alert Feed</h3>
+            <div class="log-list" id="scanLogList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MESS ADMIN DASHBOARD ==================== -->
+    <section class="role-view" id="view-admin">
+      <div class="dashboard-wrap">
+        <div class="dash-header">
+          <div>
+            <span class="dash-kicker">CATERER &amp; COLLEGE SUSTAINABILITY CONSOLE</span>
+            <h1>Why Mess Caterers &amp; Admins Adopt FlexiMess</h1>
+            <p class="dash-sub">Fixed costs stay 100% protected, food waste drops immediately, and early opt-outs add net profit.</p>
+          </div>
+          <span class="status-pill-esg">Closed-Loop Promo Settlement · No RBI Wallet</span>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <span class="kpi-lbl">Fixed Costs Protected</span>
+            <strong class="kpi-val">100%</strong>
+            <small class="kpi-foot">Staff, rent &amp; utilities untouched</small>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-lbl">Monthly Caterer Bonus</span>
+            <strong class="kpi-val txt-green" id="adminBonusVal">₹30,000</strong>
+            <small class="kpi-foot">+₹10 extra profit per early skip</small>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-lbl">Food Waste Saved / Mo</span>
+            <strong class="kpi-val txt-orange" id="adminWasteVal">1,050 kg</strong>
+            <small class="kpi-foot">ESG metric for campus ranking</small>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-lbl">Incremental Swiggy GMV</span>
+            <strong class="kpi-val" id="adminGmvVal">₹3.00 L</strong>
+            <small class="kpi-foot" id="adminOrdersFoot">1,500 batched orders / mo</small>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <!-- Dish Skip Heatmap -->
+          <div class="panel-card">
+            <div class="row-between">
+              <div>
+                <div class="panel-kicker">MENU DEMAND INTELLIGENCE</div>
+                <h3>Dish-Level Skip Rate (Last 14 Days)</h3>
+              </div>
+              <span class="cap-text">Live synced</span>
+            </div>
+            <div class="bar-chart" id="dishChart">
+              <!-- Populated by JS -->
+            </div>
+            <div class="insight-box">
+              <strong>Actionable Insight:</strong> Replacing <em>Lauki Chana + Plain Dal</em> (34% skip) on Wednesdays with a higher-rated dish can cut avoidable raw-material waste by <strong>~28 kg/week</strong>.
+            </div>
+          </div>
+
+          <!-- Campus Scale Simulator -->
+          <div class="panel-card">
+            <div class="panel-kicker">INTERACTIVE PILOT &amp; SCALE SIMULATOR</div>
+            <h3>Residential Campus Projection</h3>
+            <p class="panel-desc">Slide to model pilot block (500) up to full residential campus (5,000 students).</p>
+
+            <div class="slider-box">
+              <div class="row-between">
+                <label for="campusSlider"><strong>Hostel Students on Campus</strong></label>
+                <span class="slider-val" id="campusSizeLabel">2,000 students</span>
+              </div>
+              <input type="range" id="campusSlider" min="500" max="5000" step="250" value="2000" />
+              <div class="slider-ticks">
+                <span>500 (1 Block)</span>
+                <span>2,000 (Pilot)</span>
+                <span>5,000 (Full Campus)</span>
+              </div>
+            </div>
+
+            <table class="sim-table">
+              <tbody>
+                <tr>
+                  <td>Active FlexiMess Opt-In (30%)</td>
+                  <td id="simActiveStudents">600</td>
+                </tr>
+                <tr>
+                  <td>Skipped Dinners / Month (5 avg)</td>
+                  <td id="simSkippedMeals">3,000</td>
+                </tr>
+                <tr>
+                  <td>Mess Rebate Pool → Swiggy (₹20/skip)</td>
+                  <td id="simRebatePool">₹60,000</td>
+                </tr>
+                <tr>
+                  <td>Caterer Bonus Profit (₹10/skip)</td>
+                  <td class="txt-green" id="simCatererBonus">+₹30,000</td>
+                </tr>
+                <tr>
+                  <td>Swiggy Batched Orders (50% conv.)</td>
+                  <td id="simOrders">1,500</td>
+                </tr>
+                <tr>
+                  <td>Swiggy Monthly Net CM (+₹14/order)</td>
+                  <td class="txt-orange" id="simNetCm">+₹21,000 / mo</td>
+                </tr>
+                <tr class="sim-highlight">
+                  <td>Annualized Incremental GMV</td>
+                  <td id="simAnnualGmv">₹36.0 L / yr</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="footnote">
+              Illustrative model: ₹50 nominal dinner, ₹20 fixed cost kept, ₹30 variable saving, ₹200 AOV. Swap with primary campus survey data before final submission.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
