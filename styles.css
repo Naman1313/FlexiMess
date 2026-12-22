@@ -31,6 +31,7 @@ html, body {
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1916,35 +1917,228 @@ input[type="range"] {
   .topbar {
     flex-wrap: wrap;
     padding: 10px 14px;
+    gap: 10px;
+  }
+  .topbar-brand {
+    order: 1;
+  }
+  .topbar-actions {
+    order: 2;
+    margin-left: auto;
+  }
+  .role-switcher {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .role-btn {
+    justify-content: center;
+    padding: 9px 8px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .workspace {
+    padding: 16px 14px 36px;
   }
   .student-layout,
   .staff-grid,
   .admin-grid,
   .analytics-charts-row {
     grid-template-columns: 1fr;
-  }
-  .meal-donut-layout,
-  .staff-headcount-bar {
-    flex-direction: column;
-    align-items: flex-start;
+    gap: 18px;
   }
   .phone-shell {
     margin: 0 auto;
     height: 740px;
   }
+  .staff-headcount-bar {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .staff-menu-thumb {
+    width: 100%;
+    height: 120px;
+  }
+  .meal-donut-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .chart-legend {
+    width: 100%;
+  }
   .kpi-row {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .dash-header h1 {
+    font-size: 22px;
+  }
+  .dash-sub {
+    font-size: 12.5px;
+  }
+  .panel-card {
+    padding: 16px;
+    border-radius: 15px;
+    min-width: 0;
   }
 }
 
-@media (max-width: 520px) {
-  .kpi-row {
-    grid-template-columns: 1fr;
-  }
-  .role-btn span:last-child {
-    font-size: 11.5px;
+@media (max-width: 600px) {
+  .brand-sub {
+    font-size: 10px;
   }
   .sync-pill {
     display: none;
+  }
+  .btn-ghost {
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
+  .role-btn {
+    padding: 8px 6px;
+    font-size: 11.5px;
+    gap: 5px;
+  }
+  .role-dot {
+    width: 6px;
+    height: 6px;
+  }
+  .workspace {
+    padding: 12px 10px 32px;
+  }
+  /* Native full-width app feel on phones: remove fake bezel/notch/status bar */
+  .phone-shell {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-md);
+  }
+  .phone-notch,
+  .phone-statusbar {
+    display: none;
+  }
+  .phone-screen {
+    overflow-y: visible;
+    padding-bottom: 10px;
+  }
+  .phone-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    border-radius: 0 0 18px 18px;
+    padding: 8px 4px calc(10px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+  }
+  .app-header {
+    border-radius: 18px 18px 0 0;
+    padding: 11px 12px;
+  }
+  .app-tab {
+    padding: 12px;
+  }
+  .staff-headcount-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .hc-legend {
+    width: 100%;
+  }
+  .hc-pills {
+    justify-content: center;
+  }
+  .hc-pill {
+    font-size: 11.5px;
+    padding: 5px 10px;
+  }
+  .kpi-val {
+    font-size: 22px;
+  }
+  .kpi-card {
+    padding: 13px 14px;
+    border-radius: 14px;
+  }
+  .dash-header h1 {
+    font-size: 19.5px;
+    line-height: 1.2;
+  }
+  .status-pill-live,
+  .status-pill-esg {
+    font-size: 11px;
+    padding: 6px 11px;
+  }
+  .scan-btn {
+    padding: 11px 12px;
+    flex-wrap: wrap;
+  }
+  .scan-result {
+    padding: 18px 14px;
+  }
+  .sr-title {
+    font-size: 16px;
+  }
+  .sim-table {
+    font-size: 12px;
+  }
+  .toast {
+    bottom: 16px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    text-align: center;
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .kpi-row,
+  .cm-compare {
+    grid-template-columns: 1fr;
+  }
+  .role-btn {
+    font-size: 10.8px;
+    padding: 8px 4px;
+  }
+  .brand-title {
+    font-size: 13.5px;
+  }
+  .student-chip {
+    font-size: 9.2px;
+    padding: 3px 7px;
+  }
+  .combo-thumb {
+    width: 48px;
+    height: 48px;
+  }
+  .cafe-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cafe-mini {
+    height: 68px;
+  }
+  .qr-frame {
+    width: 192px;
+    height: 192px;
+  }
+  .qr-frame svg {
+    width: 170px;
+    height: 170px;
+  }
+  .order-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btn-tiny {
+    width: 100%;
+    text-align: center;
+  }
+  .sim-table td {
+    padding: 7px 2px;
+    font-size: 11.2px;
   }
 }
