@@ -1,7 +1,7 @@
 # Swiggy FlexiMess
 
 > **Stop paying twice for dinner.**  
-> A zero-hardware, opt-out meal flexibility layer built inside **Swiggy Student Rewards** that turns pre-declared skipped hostel mess meals into **Swiggy FlexiCredits**—cutting campus food waste while turning unprofitable flat promos into profitable, batched hostel deliveries.
+> A zero-hardware, opt-out meal flexibility layer built inside **Swiggy Student Rewards** that turns pre-declared skipped hostel mess meals into **Swiggy FlexiCredits**, cutting campus food waste while turning unprofitable flat promos into profitable, batched hostel deliveries.
 
 **Competition:** Swiggy Food for Thought 2.0 *(70% Business Case · 30% Prototype Demo)*  
 **Core Theme:** Driving Preference & Building Stickiness for India's College Students  
@@ -28,7 +28,7 @@
 | Question | Answer |
 | :--- | :--- |
 | **Who is it for?** | Residential college hostel students, private PGs, mess caterers, and Swiggy. |
-| **What problem does it solve?** | **The Double-Pay Penalty** — students pre-pay fixed mess fees yet skip meals regularly, while messes cook blindly and waste food. |
+| **What problem does it solve?** | **The Double-Pay Penalty** : students pre-pay fixed mess fees yet skip meals regularly, while messes cook blindly and waste food. |
 | **How does it work?** | Before the **4:00 PM cooking cutoff**, a student taps *Skip Dinner* in Swiggy. The mess cuts waste using the early headcount, and the student unlocks **₹40 FlexiCredit**. |
 | **Why zero hardware?** | Uses a **15-second rotating dynamic QR** in the app (offline-ready TOTP token) instead of expensive NFC readers or turnstiles. |
 | **Why does the mess say yes?** | Fixed costs stay **100% protected**, skips are capped at **6/month**, and the caterer keeps **+₹10 bonus margin** per early skip saved. |
@@ -42,17 +42,17 @@ Most campus food-tech pitches default to *NFC pay-per-meal*. FlexiMess intention
 
 | Dimension | Naive "NFC Pay-Per-Meal" | **Swiggy FlexiMess (This Design)** |
 | :--- | :--- | :--- |
-| **Hardware Cost** | NFC readers, tags, wiring (high capex) | **Zero hardware** — dynamic in-app QR |
+| **Hardware Cost** | NFC readers, tags, wiring (high capex) | **Zero hardware** : dynamic in-app QR |
 | **Caterer Economics** | Breaks fixed-cost & breakage revenue | **Protected** (fixed costs kept + 6 skips/mo cap) |
 | **Food Waste** | No headcount signal before cooking | **Accurate headcount 4 hrs early** |
 | **Swiggy Core Fit** | Isolated campus ERP/SaaS tool | **Direct Delivery + Group Order + Dineout engine** |
-| **Time to Pilot** | 6–18 months university IT tender | **30-day pilot** (PGs or 1 volunteer block) |
+| **Time to Pilot** | 6-18 months university IT tender | **30-day pilot** (PGs or 1 volunteer block) |
 
 ### Ecosystem Fit (Multiplies Existing Swiggy Products)
-- **Swiggy Student Rewards** — instant eligibility via existing verified College ID / `.edu` email.
-- **Swiggy Group Ordering** — 4 roommates pool `4 × ₹40 = ₹160 off` one hostel dinner cart.
-- **Swiggy Campus Streaks** — *Zero-Waste Streak* rewards campuses hitting food-saving milestones.
-- **Swiggy Dineout** — unused weekday credits can be banked into a weekend *FlexiDine Pass*.
+- **Swiggy Student Rewards** : instant eligibility via existing verified College ID / `.edu` email.
+- **Swiggy Group Ordering** : 4 roommates pool `4 × ₹40 = ₹160 off` one hostel dinner cart.
+- **Swiggy Campus Streaks** : *Zero-Waste Streak* rewards campuses hitting food-saving milestones.
+- **Swiggy Dineout** : unused weekday credits can be banked into a weekend *FlexiDine Pass*.
 
 ---
 
@@ -189,7 +189,7 @@ stateDiagram-v2
 | **Double-dipping** *(skip + still eat)* | Dynamic QR flips **RED (`SKIPPED`)** immediately; guard scanner rejects entry in `<1s`. |
 | **Screenshot sharing** | 15-second rotating token + one-scan-per-meal lock (*simulated via Rohan Verma test button*). |
 | **Poor Wi-Fi in basement mess** | Time-based offline-cached TOTP token designed for low-connectivity halls. |
-| **Credit hoarding / liability** | Single-meal skip credits expire in **48–72 hours** (or move into capped Weekend Dineout bank). |
+| **Credit hoarding / liability** | Single-meal skip credits expire in **48-72 hours** (or move into capped Weekend Dineout bank). |
 | **RBI wallet licensing** | Credits are **closed-loop non-withdrawable Swiggy promotional credits**, not cash wallets. |
 | **Hygiene / admin concerns** | Voluntary opt-in; redemption restricted to **FSSAI-verified Swiggy partners**. |
 
@@ -209,9 +209,9 @@ Open `index.html` and use the **top sticky role switcher** to walk through all 3
 ### 2. Mess Staff QR (`Zero-Hardware Verification View`)
 - **4 Live KPI Cards** + **Live Headcount Split Donut Ring** (`Eating` vs `Skipped Early` vs `Waste Saved`).
 - **3 One-Tap Scan Simulations:**
-  - *Arjun Mehta* — reflects live state from **1. Student App**.
-  - *Priya Nair* — always **ALLOW** baseline test.
-  - *Rohan Verma* — **DUPLICATE QR** screenshot-fraud rejection test.
+  - *Arjun Mehta* : reflects live state from **1. Student App**.
+  - *Priya Nair* : always **ALLOW** baseline test.
+  - *Rohan Verma* : **DUPLICATE QR** screenshot-fraud rejection test.
 - **Live Verification Log** with timestamps and status tags.
 
 ### 3. Mess Admin (`Caterer & ESG Analytics Console`)
@@ -220,8 +220,8 @@ Open `index.html` and use the **top sticky role switcher** to walk through all 3
   1. Live Headcount Split Donut *(Staff view)*
   2. ₹50 Dinner Economics Donut + Legend *(Admin view)*
   3. Promo Loss vs. FlexiMess Profit Diverging Bar Chart *(Admin view)*
-  4. Weekly Food Waste Avoided Area/Line Chart *(Admin view — `Today` updates live!)*
-  5. Live Campus Scale Monthly Value Split Bar Chart *(Admin view — tracks slider `500 → 5,000`)*
+  4. Weekly Food Waste Avoided Area/Line Chart *(Admin view : `Today` updates live!)*
+  5. Live Campus Scale Monthly Value Split Bar Chart *(Admin view : tracks slider `500 → 5,000`)*
 - **Dish-Level Skip Heatmap** (*Biryani 4% vs. Lauki Dal 34%*) with an actionable waste-cut recommendation.
 
 ---
@@ -257,9 +257,9 @@ No `npm install`, bundler, or server is required.
 ## 10. Phased Campus Rollout & Production Architecture
 
 ### 30–60–90 Day Go-To-Market
-1. **Phase 1 (Days 1–45) — Fast Wedge:** 3–5 private hostels / PGs around campus (single decision-maker, no university tender).
-2. **Phase 2 (Days 45–120) — Campus Proof:** 1 voluntary hostel block pitched jointly on **Zero Food Waste ESG** + **Swiggy Campus Catalyst**.
-3. **Phase 3 (Months 4–12) — Scale:** Top 50 residential Indian campuses backed by pilot waste, retention, and CM benchmarks.
+1. **Phase 1 (Days 1–45) : Fast Wedge:** 3–5 private hostels / PGs around campus (single decision-maker, no university tender).
+2. **Phase 2 (Days 45–120) : Campus Proof:** 1 voluntary hostel block pitched jointly on **Zero Food Waste ESG** + **Swiggy Campus Catalyst**.
+3. **Phase 3 (Months 4–12) : Scale:** Top 50 residential Indian campuses backed by pilot waste, retention, and CM benchmarks.
 
 ### Target Production Architecture *(Beyond This Prototype)*
 In production, the in-memory `state` object maps cleanly onto Swiggy's existing platform services:
