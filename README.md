@@ -43,7 +43,7 @@ FlexiMess is designed around real hostel mess economics rather than rigid tradit
 
 | Dimension | Traditional Pay-Per-Meal Billing | **Swiggy FlexiMess (This Design)** |
 | :--- | :--- | :--- |
-| **Deployment Cost** | Extra hardware, wiring & IT setup | **Zero hardware** — dynamic in-app QR |
+| **Deployment Cost** | Extra hardware, wiring & IT setup | **Zero hardware** : dynamic in-app QR |
 | **Caterer Economics** | Breaks fixed-cost & breakage revenue | **Protected** (fixed costs kept + 6 skips/mo cap) |
 | **Food Waste** | No headcount signal before cooking | **Accurate headcount 4 hrs early** |
 | **Swiggy Core Fit** | Isolated campus ERP/SaaS tool | **Direct Delivery + Group Order + Dineout engine** |
